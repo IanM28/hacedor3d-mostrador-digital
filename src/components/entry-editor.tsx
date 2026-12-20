@@ -164,7 +164,7 @@ export function EntryEditor({
               disabled={isSaving}
               maxLength={shopConfig.noteMaxLength}
               onChange={(event) => setNote(event.target.value)}
-              placeholder={shopConfig.copy.expenseNotePlaceholder}
+              placeholder={shopConfig.copy.entryNotePlaceholder}
               value={note}
             />
             <span className="mt-1 block text-right text-xs text-stone-500">

@@ -5,7 +5,10 @@ import type {
   PaymentMethod,
   SalesChannel,
 } from '../domain/cash-day-summary'
-import type { PreparedEntryUpdate } from '../domain/entry-mutations'
+import {
+  prepareEntryNote,
+  type PreparedEntryUpdate,
+} from '../domain/entry-mutations'
 import { supabase } from './supabase'
 
 export interface EntryCreateInput {
@@ -14,7 +17,7 @@ export interface EntryCreateInput {
   paymentMethod: PaymentMethod
   category: ExpenseCategory | null
   salesChannel: SalesChannel | null
-  note: string | null
+  note?: string | null
   source?: EntrySource
   sourceReason?: string | null
   occurredAt?: string
@@ -27,6 +30,9 @@ export async function createEntry({
   shopId: string
   input: EntryCreateInput
 }): Promise<void> {
+  const preparedNote = prepareEntryNote({ note: input.note })
+  if (preparedNote.error) throw new Error(preparedNote.error)
+
   const { error } = await supabase.from('entries').insert({
     shop_id: shopId,
     kind: input.kind,
@@ -34,7 +40,7 @@ export async function createEntry({
     payment_method: input.paymentMethod,
     category: input.category,
     sales_channel: input.salesChannel,
-    note: input.note,
+    note: preparedNote.value,
     ...(input.source ? { source: input.source } : {}),
     ...(input.sourceReason !== undefined
       ? { source_reason: input.sourceReason }

@@ -3,6 +3,19 @@ import { describe, expect, it } from 'vitest'
 import { CashEntryForm } from './cash-entry-form'
 
 describe('CashEntryForm para Cierres', () => {
+  it('muestra la nota opcional también para una venta habitual', () => {
+    const markup = renderToStaticMarkup(
+      <CashEntryForm
+        isClosed={false}
+        isSubmitting={false}
+        onSubmit={async () => true}
+      />,
+    )
+
+    expect(markup).toContain('Nota o detalle (opcional)')
+    expect(markup).toContain('Soporte FT450, bobina PLA negro')
+  })
+
   it('muestra la fecha fija y exige una justificación', () => {
     const markup = renderToStaticMarkup(
       <CashEntryForm

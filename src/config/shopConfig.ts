@@ -113,7 +113,7 @@ export const shopConfig = {
   expenseCategories: ['mercaderia', 'insumos', 'sueldos'],
   salesChannels: ['local', 'mayorista'],
   copy: {
-    expenseNotePlaceholder: 'Material, proveedor o motivo del gasto',
+    entryNotePlaceholder: 'Ej. Soporte FT450, bobina PLA negro…',
     cashDrawerLabel: 'Efectivo en cajón',
     cashDrawerDescription: 'Neto de ventas y egresos en efectivo',
     voidedExcludedFromSummary:

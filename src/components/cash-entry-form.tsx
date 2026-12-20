@@ -7,6 +7,7 @@ import {
   calculateChange,
   type ChangeCalculation,
 } from '../domain/change-calculator'
+import { prepareEntryNote } from '../domain/entry-mutations'
 import type { EntryKind, ExpenseCategory, PaymentMethod, SalesChannel } from '../domain/cash-day-summary'
 import { formatBusinessDate } from '../lib/date-format'
 import type { EntryCreateInput } from '../lib/entries'
@@ -86,13 +87,11 @@ export function CashEntryForm({
       return
     }
 
-    const trimmedNote = note.trim()
+    const preparedNote = prepareEntryNote({ note })
     const trimmedJustification = justification.trim()
 
-    if (trimmedNote.length > shopConfig.noteMaxLength) {
-      setValidationError(
-        `El detalle no puede superar los ${shopConfig.noteMaxLength} caracteres.`,
-      )
+    if (preparedNote.error) {
+      setValidationError(preparedNote.error)
       return
     }
 
@@ -115,10 +114,7 @@ export function CashEntryForm({
         paymentMethod,
         category: kind === 'egreso' ? category : null,
         salesChannel: kind === 'venta' ? salesChannel : null,
-        note:
-          (kind === 'egreso' || requiresJustification) && trimmedNote
-            ? trimmedNote
-            : null,
+        note: preparedNote.value,
       },
       {
         justification: trimmedJustification || null,
@@ -291,22 +287,20 @@ export function CashEntryForm({
           </fieldset>
         ) : null}
 
-        {kind === 'egreso' || requiresJustification ? (
-          <label className="block">
-            <span className={labelClasses}>Nota o detalle (opcional)</span>
-            <textarea
-              className={`${inputClasses} mt-2 min-h-24 resize-y`}
-              disabled={isClosed || isSubmitting}
-              maxLength={shopConfig.noteMaxLength}
-              onChange={(event) => setNote(event.target.value)}
-              placeholder={shopConfig.copy.expenseNotePlaceholder}
-              value={note}
-            />
-            <span className="mt-1 block text-right text-xs text-stone-500">
-              {note.length}/{shopConfig.noteMaxLength}
-            </span>
-          </label>
-        ) : null}
+        <label className="block">
+          <span className={labelClasses}>Nota o detalle (opcional)</span>
+          <textarea
+            className={`${inputClasses} mt-2 min-h-24 resize-y`}
+            disabled={isClosed || isSubmitting}
+            maxLength={shopConfig.noteMaxLength}
+            onChange={(event) => setNote(event.target.value)}
+            placeholder={shopConfig.copy.entryNotePlaceholder}
+            value={note}
+          />
+          <span className="mt-1 block text-right text-xs text-stone-500">
+            {note.length}/{shopConfig.noteMaxLength}
+          </span>
+        </label>
 
         {requiresJustification ? (
           <label className="block">

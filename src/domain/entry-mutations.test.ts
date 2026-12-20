@@ -2,9 +2,34 @@ import { describe, expect, it } from 'vitest'
 import {
   businessDateAtConfiguredHour,
   prepareCloseAdjustment,
+  prepareEntryNote,
   prepareEntryUpdate,
   prepareVoidReason,
 } from './entry-mutations'
+
+describe('prepareEntryNote', () => {
+  it('recorta la nota y convierte valores vacíos en null', () => {
+    expect(prepareEntryNote({ note: '  Soporte FT450  ' })).toEqual({
+      value: 'Soporte FT450',
+      error: null,
+    })
+    expect(prepareEntryNote({ note: '   ' })).toEqual({
+      value: null,
+      error: null,
+    })
+    expect(prepareEntryNote({})).toEqual({
+      value: null,
+      error: null,
+    })
+  })
+
+  it('rechaza notas que superan el límite configurado', () => {
+    const result = prepareEntryNote({ note: 'a'.repeat(281) })
+
+    expect(result.value).toBeNull()
+    expect(result.error).toContain('280')
+  })
+})
 
 describe('prepareVoidReason', () => {
   it('recorta y conserva el motivo de anulación', () => {

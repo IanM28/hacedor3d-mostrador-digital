@@ -32,10 +32,12 @@ export interface CloseAdjustmentEntryInput {
   paymentMethod: PaymentMethod
   category: ExpenseCategory | null
   salesChannel: SalesChannel | null
-  note: string | null
+  note?: string | null
 }
 
-export interface PreparedCloseAdjustment extends CloseAdjustmentEntryInput {
+export interface PreparedCloseAdjustment
+  extends Omit<CloseAdjustmentEntryInput, 'note'> {
+  note: string | null
   source: Extract<EntrySource, 'close_adjustment'>
   sourceReason: string
   occurredAt: string
@@ -44,6 +46,21 @@ export interface PreparedCloseAdjustment extends CloseAdjustmentEntryInput {
 export interface PreparationResult<Value> {
   value: Value | null
   error: string | null
+}
+
+export function prepareEntryNote({
+  note,
+}: {
+  note?: string | null
+}): PreparationResult<string | null> {
+  const trimmedNote = note?.trim() || null
+
+  if (trimmedNote && trimmedNote.length > shopConfig.noteMaxLength)
+    return failure(
+      `La nota no puede superar los ${shopConfig.noteMaxLength} caracteres.`,
+    )
+
+  return { value: trimmedNote, error: null }
 }
 
 export function prepareEntryUpdate({
@@ -62,19 +79,15 @@ export function prepareEntryUpdate({
   if (!isBusinessDate(draft.businessDate))
     return failure('Elegí una fecha válida.')
 
-  const note = draft.note.trim()
-
-  if (note.length > shopConfig.noteMaxLength)
-    return failure(
-      `La nota no puede superar los ${shopConfig.noteMaxLength} caracteres.`,
-    )
+  const preparedNote = prepareEntryNote({ note: draft.note })
+  if (preparedNote.error) return failure(preparedNote.error)
 
   return {
     value: {
       amountCents,
       paymentMethod: draft.paymentMethod,
       category: draft.kind === 'egreso' ? draft.category : null,
-      note: note || null,
+      note: preparedNote.value,
       businessDate: draft.businessDate,
       occurredAt: businessDateAtConfiguredHour({
         businessDate: draft.businessDate,
@@ -143,19 +156,15 @@ export function prepareCloseAdjustment({
       `La justificación no puede superar los ${shopConfig.noteMaxLength} caracteres.`,
     )
 
-  const trimmedNote = input.note?.trim() || null
-
-  if (trimmedNote && trimmedNote.length > shopConfig.noteMaxLength)
-    return failure(
-      `La nota no puede superar los ${shopConfig.noteMaxLength} caracteres.`,
-    )
+  const preparedNote = prepareEntryNote({ note: input.note })
+  if (preparedNote.error) return failure(preparedNote.error)
 
   return {
     value: {
       ...input,
       category: input.kind === 'egreso' ? input.category : null,
       salesChannel: input.kind === 'venta' ? input.salesChannel : null,
-      note: trimmedNote,
+      note: preparedNote.value,
       source: 'close_adjustment',
       sourceReason: trimmedJustification,
       occurredAt: businessDateAtConfiguredHour({ businessDate }),

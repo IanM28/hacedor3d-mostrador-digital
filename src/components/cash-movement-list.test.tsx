@@ -24,7 +24,7 @@ describe('CashMovementList', () => {
             payment_method: 'efectivo',
             category: null,
             sales_channel: 'mayorista',
-            note: null,
+            note: 'Soporte FT450',
             source: 'close_adjustment',
             source_reason: 'Me olvidé de cargar la venta mayorista',
             occurred_at: '2026-12-10T15:00:00.000Z',
@@ -36,6 +36,7 @@ describe('CashMovementList', () => {
     )
 
     expect(markup).toContain('Cargado desde Cierre')
+    expect(markup).toContain('Soporte FT450')
     expect(markup).toContain('Justificación:')
     expect(markup).toContain('Me olvidé de cargar la venta mayorista')
   })
