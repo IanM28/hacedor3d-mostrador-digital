@@ -1,4 +1,4 @@
-# Cómo usar El Pibe
+# Cómo usar Hacedor 3D
 
 ## Entrar
 
@@ -51,7 +51,7 @@ Después del cierre no se pueden cargar, editar ni anular movimientos de ese dí
 
 1. Abrí la web en Chrome.
 2. Tocá el menú y elegí **Instalar aplicación** o **Agregar a pantalla principal**.
-3. Confirmá. El ícono **El Pibe** abrirá la app sin la barra del navegador.
+3. Confirmá. El ícono **Hacedor 3D** abrirá la app sin la barra del navegador.
 
 ### iPhone o iPad
 

@@ -160,7 +160,7 @@ export function CashEntryForm({
             <p className="text-xs font-bold uppercase tracking-wide text-stone-500">
               Fecha del movimiento
             </p>
-            <p className="mt-1 font-black capitalize text-stone-900">
+            <p className="mt-1 font-black text-stone-900">
               {formatBusinessDate(businessDate, { dateStyle: 'full' })}
             </p>
           </div>

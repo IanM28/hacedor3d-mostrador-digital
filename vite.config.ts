@@ -17,10 +17,9 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
-          'favicon.svg',
-          'favicon.ico',
-          'apple-touch-icon.png',
-          'brand/polleria-el-pibe-logo.jpg',
+          'brand/favicon-hacedor-3d.png',
+          'brand/apple-touch-icon-hacedor-3d.png',
+          'brand/hacedor-3d-logo.png',
         ],
         manifest: {
           name: shopConfig.pwa.name,
@@ -34,19 +33,19 @@ export default defineConfig(({ mode }) => {
           background_color: shopConfig.pwa.backgroundColor,
           icons: [
             {
-              src: 'pwa-192.png',
+              src: 'brand/pwa-hacedor-3d-192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: 'pwa-512.png',
+              src: 'brand/pwa-hacedor-3d-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: 'pwa-maskable-512.png',
+              src: 'brand/pwa-hacedor-3d-maskable-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

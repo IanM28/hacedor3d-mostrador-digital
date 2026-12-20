@@ -290,7 +290,7 @@ export function CashDayPage() {
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-3xl font-black tracking-tight">Caja del día</h1>
-          <p className="mt-1 capitalize text-stone-600">{formattedDate}</p>
+          <p className="mt-1 text-stone-600">{formattedDate}</p>
         </div>
         <button
           className="min-h-11 self-start rounded-xl border border-stone-300 bg-white px-4 text-sm font-bold transition hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)] disabled:cursor-wait disabled:opacity-60 sm:self-auto"

@@ -21,22 +21,22 @@ export interface ShopBranding {
 }
 
 const branding: ShopBranding = {
-  name: 'Pollería El Pibe',
-  tagline: 'Desde 2025',
-  logoUrl: '/brand/polleria-el-pibe-logo.jpg',
-  watermarkUrl: '/brand/polleria-el-pibe-logo.jpg',
-  watermarkOpacity: 0.09,
+  name: 'Hacedor 3D',
+  tagline: 'Impresión 3D y diseño',
+  logoUrl: '/brand/hacedor-3d-logo.png',
+  watermarkUrl: '/brand/watermark-hacedor-3d.png',
+  watermarkOpacity: 0.1,
   colors: {
-    primary: '#8B182B',
-    secondary: '#F7C232',
-    accent: '#B71C1C',
-    bgWarm: '#FBF8F4',
-    textDark: '#1F1114',
-    textMuted: '#6F6265',
-    border: '#E5D8D5',
+    primary: '#477A56',
+    secondary: '#B8C6A7',
+    accent: '#315C3D',
+    bgWarm: '#FBF1E2',
+    textDark: '#1D2A21',
+    textMuted: '#607064',
+    border: '#D7D3C4',
   },
   typography: {
-    titleFont: "Georgia, 'Times New Roman', serif",
+    titleFont: 'Inter, ui-sans-serif, system-ui, sans-serif',
     bodyFont:
       "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   },
@@ -48,10 +48,10 @@ export const shopConfig = {
   branding,
   defaultPath: '/caja',
   browser: {
-    description: `Gestión de caja y movimientos de ${branding.name}.`,
+    description: `Gestión de caja, ventas y gastos de ${branding.name}.`,
   },
   pwa: {
-    name: 'El Pibe',
+    name: 'Hacedor 3D',
     backgroundColor: branding.colors.bgWarm,
   },
   locale: 'es-AR',
@@ -76,17 +76,17 @@ export const shopConfig = {
     tarjeta: 'Tarjeta',
   },
   expenseCategoryLabels: {
-    mercaderia: 'Mercadería / Proveedores',
-    insumos: 'Gastos de insumos',
+    mercaderia: 'Filamentos / Materiales',
+    insumos: 'Insumos / Repuestos',
     sueldos: 'Sueldos',
   },
   salesChannelLabels: {
-    local: 'Mostrador / Local',
-    mayorista: 'Mayorista',
+    local: 'Venta directa / Encargo',
+    mayorista: 'Mayorista / Empresas',
   },
   salesChannelSummaryLabels: {
-    local: 'Ventas local',
-    mayorista: 'Ventas mayorista',
+    local: 'Ventas directas',
+    mayorista: 'Ventas mayoristas',
   },
   entryKindLabels: {
     venta: 'Venta',
@@ -113,7 +113,7 @@ export const shopConfig = {
   expenseCategories: ['mercaderia', 'insumos', 'sueldos'],
   salesChannels: ['local', 'mayorista'],
   copy: {
-    expenseNotePlaceholder: 'Proveedor o qué se compró',
+    expenseNotePlaceholder: 'Material, proveedor o motivo del gasto',
     cashDrawerLabel: 'Efectivo en cajón',
     cashDrawerDescription: 'Neto de ventas y egresos en efectivo',
     voidedExcludedFromSummary:
@@ -128,7 +128,7 @@ export const shopConfig = {
       'Se guardará en la fecha revisada y quedará identificado como carga desde Cierre.',
     closeAdjustmentReasonLabel: 'Justificación obligatoria',
     closeAdjustmentReasonPlaceholder:
-      'Ejemplo: Me olvidé de cargar venta mayorista',
+      'Ejemplo: Me olvidé de cargar un pedido mayorista',
     historyReport: {
       buttonLabel: 'Descargar PDF',
       documentTitle: 'Informe de caja',
@@ -137,8 +137,8 @@ export const shopConfig = {
       issuedAt: 'Emitido',
       generalSummary: 'Resumen general',
       totalSales: 'Total ventas',
-      localSales: 'Ventas local',
-      wholesaleSales: 'Ventas mayorista',
+      localSales: 'Ventas directas',
+      wholesaleSales: 'Ventas mayoristas',
       salesChannelBreakdown: 'Ventas por canal',
       salesChannel: 'Canal',
       totalExpenses: 'Total egresos',

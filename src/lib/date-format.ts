@@ -8,10 +8,12 @@ export function formatBusinessDate(
     year: 'numeric',
   },
 ): string {
-  return new Intl.DateTimeFormat(shopConfig.locale, {
+  const formattedDate = new Intl.DateTimeFormat(shopConfig.locale, {
     ...options,
     timeZone: shopConfig.businessDateTimeZone,
   }).format(new Date(`${value}T00:00:00Z`))
+
+  return `${formattedDate.charAt(0).toLocaleUpperCase(shopConfig.locale)}${formattedDate.slice(1)}`
 }
 
 export function formatBusinessDateRange(from: string, to: string): string {

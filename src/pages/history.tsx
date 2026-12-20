@@ -405,7 +405,7 @@ function WeeklyBreakdown({
             onClick={() => onSelectDay(total.businessDate)}
             type="button"
           >
-            <p className="font-black capitalize">
+            <p className="font-black">
               {formatBusinessDate(total.businessDate, { weekday: 'long' })}
             </p>
             <p className="mt-0.5 text-xs text-stone-500">
@@ -464,7 +464,7 @@ function MonthCalendar({
       className="rounded-3xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6"
     >
       <div>
-        <h2 className="text-xl font-bold capitalize" id="month-calendar-title">
+        <h2 className="text-xl font-bold" id="month-calendar-title">
           {formatBusinessDate(monthDate, {
             month: 'long',
             year: 'numeric',

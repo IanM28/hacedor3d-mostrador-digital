@@ -42,7 +42,7 @@ export function LoginPage() {
             </p>
           ) : null}
           <p className="mt-2 text-sm leading-6 text-stone-600">
-            Ingresá con la cuenta asignada al local.
+            Ingresá con la cuenta asignada al taller.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export function LoginPage() {
             <input
               autoComplete="email"
               autoFocus
-              className="min-h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-base outline-none transition focus:border-[var(--color-brand)] focus:ring-4 focus:ring-rose-100"
+              className="min-h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-base outline-none transition focus:border-[var(--color-brand)] focus:ring-4 focus:ring-[var(--color-accent-soft)]"
               disabled={isSubmitting}
               id="email"
               inputMode="email"
@@ -71,7 +71,7 @@ export function LoginPage() {
             </label>
             <input
               autoComplete="current-password"
-              className="min-h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-base outline-none transition focus:border-[var(--color-brand)] focus:ring-4 focus:ring-rose-100"
+              className="min-h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-base outline-none transition focus:border-[var(--color-brand)] focus:ring-4 focus:ring-[var(--color-accent-soft)]"
               disabled={isSubmitting}
               id="password"
               name="password"
